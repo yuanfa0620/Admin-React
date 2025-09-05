@@ -25,17 +25,25 @@ declare module 'axios' {
 }
 
 // 创建axios实例的配置
-interface CreateInstanceConfig {
+export interface CreateInstanceConfig {
   baseURL?: string
   timeout?: number
   headers?: Record<string, string>
+  showLoading?: boolean
+  showError?: boolean
 }
 
 class Request {
   private instance: AxiosInstance
   private loadingCount = 0
+  private defaultShowLoading: boolean
+  private defaultShowError: boolean
 
-  constructor(config: CreateInstanceConfig = {}) {
+  constructor(config: CreateInstanceConfig) {
+    // 设置默认值
+    this.defaultShowLoading = config.showLoading !== false
+    this.defaultShowError = config.showError !== false
+
     this.instance = axios.create({
       baseURL: config.baseURL || '/api',
       timeout: config.timeout || 10000,
@@ -58,8 +66,9 @@ class Request {
           config.headers.Authorization = `Bearer ${token}`
         }
 
-        // 显示loading
-        if (config.showLoading !== false) {
+        // 显示loading（使用实例配置的默认值）
+        const showLoading = config.showLoading !== undefined ? config.showLoading : this.defaultShowLoading
+        if (showLoading) {
           this.showLoading()
         }
 
@@ -85,7 +94,8 @@ class Request {
         }
 
         // 业务失败
-        if (response.config.showError !== false) {
+        const showError = response.config.showError !== undefined ? response.config.showError : this.defaultShowError
+        if (showError) {
           message.error(msg || '请求失败')
         }
 
@@ -204,13 +214,10 @@ class Request {
   }
 }
 
-// 创建默认实例
-const request = new Request()
-
-// 创建多个服务实例的工厂函数
+// 创建请求实例的工厂函数
 export const createRequest = (config: CreateInstanceConfig) => {
   return new Request(config)
 }
 
-// 导出默认实例
-export default request
+// 导出Request类，供直接使用
+export { Request }
