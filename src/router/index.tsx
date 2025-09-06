@@ -41,129 +41,79 @@ export const routes = [
       {
         path: 'dashboard',
         element: <Dashboard />,
-        meta: {
-          title: '仪表盘',
-          icon: 'DashboardOutlined',
-          permission: 'dashboard:view',
-        },
+        meta: { title: '仪表盘', icon: 'DashboardOutlined', permission: 'dashboard:view', },
       },
       {
         path: 'user',
-        meta: {
-          title: '用户管理',
-          icon: 'UserOutlined',
-          permission: 'user:view',
-        },
+        meta: { title: '用户管理', icon: 'UserOutlined', permission: 'user:view', },
         children: [
           {
             path: 'list',
             element: <UserList />,
-            meta: {
-              title: '用户列表',
-              permission: 'user:list',
-            },
+            meta: { title: '用户列表', permission: 'user:list', },
           },
           {
             path: 'add',
             element: <UserForm />,
-            meta: {
-              title: '添加用户',
-              permission: 'user:add',
-            },
+            meta: { title: '添加用户', permission: 'user:add', },
           },
           {
             path: 'edit/:id',
             element: <UserForm />,
-            meta: {
-              title: '编辑用户',
-              permission: 'user:edit',
-            },
+            meta: { title: '编辑用户', permission: 'user:edit', },
           },
         ],
       },
       {
         path: 'role',
-        meta: {
-          title: '角色管理',
-          icon: 'TeamOutlined',
-          permission: 'role:view',
-        },
+        meta: { title: '角色管理', icon: 'TeamOutlined', permission: 'role:view', },
         children: [
           {
             path: 'list',
             element: <RoleList />,
-            meta: {
-              title: '角色列表',
-              permission: 'role:list',
-            },
+            meta: { title: '角色列表', permission: 'role:list', },
           },
           {
             path: 'add',
             element: <RoleForm />,
-            meta: {
-              title: '添加角色',
-              permission: 'role:add',
-            },
+            meta: { title: '添加角色', permission: 'role:add', },
           },
           {
             path: 'edit/:id',
             element: <RoleForm />,
-            meta: {
-              title: '编辑角色',
-              permission: 'role:edit',
-            },
+            meta: { title: '编辑角色', permission: 'role:edit', },
           },
         ],
       },
       {
         path: 'menu',
-        meta: {
-          title: '菜单管理',
-          icon: 'MenuOutlined',
-          permission: 'menu:view',
-        },
+        meta: { title: '菜单管理', icon: 'MenuOutlined', permission: 'menu:view', },
         children: [
           {
             path: 'list',
             element: <MenuList />,
-            meta: {
-              title: '菜单列表',
-              permission: 'menu:list',
-            },
+            meta: { title: '菜单列表', permission: 'menu:list', },
           },
           {
             path: 'add',
             element: <MenuForm />,
-            meta: {
-              title: '添加菜单',
-              permission: 'menu:add',
-            },
+            meta: { title: '添加菜单', permission: 'menu:add', },
           },
           {
             path: 'edit/:id',
             element: <MenuForm />,
-            meta: {
-              title: '编辑菜单',
-              permission: 'menu:edit',
-            },
+            meta: { title: '编辑菜单', permission: 'menu:edit', },
           },
         ],
       },
       {
         path: 'permission',
-        meta: {
-          title: '权限管理',
-          icon: 'SafetyOutlined',
-          permission: 'permission:view',
-        },
+        meta: { title: '权限管理', icon: 'SafetyOutlined', permission: 'permission:view', },
         children: [
           {
             path: 'list',
             element: <PermissionList />,
-            meta: {
-              title: '权限列表',
-              permission: 'permission:list',
-            },
+            meta: { title: '权限列表', permission: 'permission:list', },
           },
         ],
       },
@@ -172,10 +122,7 @@ export const routes = [
   {
     path: '*',
     element: <NotFound />,
-    meta: {
-      title: '404',
-      hidden: true,
-    },
+    meta: { title: '404', hidden: true, },
   },
 ]
 
